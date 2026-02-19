@@ -1,0 +1,306 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 5 /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2266 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 740 Tm (LONEOS INSTRUCTIONS) Tj
+1 0 0 1 54 726 Tm () Tj
+1 0 0 1 54 712 Tm () Tj
+1 0 0 1 54 698 Tm (1\) BUILD AND RUN) Tj
+1 0 0 1 54 684 Tm () Tj
+1 0 0 1 54 670 Tm () Tj
+1 0 0 1 54 656 Tm (? ARM32 build: make ARCH=arm32) Tj
+1 0 0 1 54 642 Tm (? ARM64 build: make ARCH=arm64) Tj
+1 0 0 1 54 628 Tm (? ARM32 run: make ARCH=arm32 run) Tj
+1 0 0 1 54 614 Tm (? ARM64 run: make ARCH=arm64 run) Tj
+1 0 0 1 54 600 Tm () Tj
+1 0 0 1 54 586 Tm (2\) HIGH-MEMORY VM CONFIGURATION) Tj
+1 0 0 1 54 572 Tm () Tj
+1 0 0 1 54 558 Tm () Tj
+1 0 0 1 54 544 Tm (LoneOS is configured for larger QEMU memory sizes by default:) Tj
+1 0 0 1 54 530 Tm () Tj
+1 0 0 1 54 516 Tm (? ARM32 run default: MEMORY=512M) Tj
+1 0 0 1 54 502 Tm (? ARM64 run default: MEMORY=1024M) Tj
+1 0 0 1 54 488 Tm () Tj
+1 0 0 1 54 474 Tm (You can override memory at runtime:) Tj
+1 0 0 1 54 460 Tm () Tj
+1 0 0 1 54 446 Tm (? make ARCH=arm64 MEMORY=2048M run) Tj
+1 0 0 1 54 432 Tm (? make ARCH=arm32 MEMORY=768M run) Tj
+1 0 0 1 54 418 Tm () Tj
+1 0 0 1 54 404 Tm (QEMU performance knobs:) Tj
+1 0 0 1 54 390 Tm () Tj
+1 0 0 1 54 376 Tm (? CPUS=<n>: configure guest vCPU count) Tj
+1 0 0 1 54 362 Tm (? QEMU_OPT=1: enable -O3 -fomit-frame-pointer -flto) Tj
+1 0 0 1 54 348 Tm (? QEMU_ARGS="...": append custom QEMU command arguments) Tj
+1 0 0 1 54 334 Tm (? DISK_MB=<n>: size of default ARM64 virtio disk image in MiB) Tj
+1 0 0 1 54 320 Tm () Tj
+1 0 0 1 54 306 Tm (Examples:) Tj
+1 0 0 1 54 292 Tm () Tj
+1 0 0 1 54 278 Tm (? make ARCH=arm64 CPUS=8 MEMORY=4096M QEMU_ARGS="-device virtio-rng-device" run) Tj
+1 0 0 1 54 264 Tm (? make ARCH=arm64 CPUS=4 QEMU_ARGS="-device virtio-net-device -device virtio-blk-device" run) Tj
+1 0 0 1 54 250 Tm () Tj
+1 0 0 1 54 236 Tm (Disk image helper target:) Tj
+1 0 0 1 54 222 Tm () Tj
+1 0 0 1 54 208 Tm (? make ARCH=arm64 qemu-disk) Tj
+1 0 0 1 54 194 Tm () Tj
+1 0 0 1 54 180 Tm (Heap growth \(sbrk\) is page-aligned and bounded for VM safety:) Tj
+1 0 0 1 54 166 Tm () Tj
+1 0 0 1 54 152 Tm (? ARM32 heap window: 128 MiB) Tj
+1 0 0 1 54 138 Tm (? ARM64 heap window: 512 MiB) Tj
+1 0 0 1 54 124 Tm () Tj
+1 0 0 1 54 110 Tm (3\) ASSEMBLY COMPILER ACCESSIBILITY) Tj
+1 0 0 1 54 96 Tm () Tj
+1 0 0 1 54 82 Tm () Tj
+1 0 0 1 54 68 Tm (Toolchain visibility:) Tj
+1 0 0 1 54 54 Tm () Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2090 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 740 Tm (? make ARCH=arm32 toolchain-check) Tj
+1 0 0 1 54 726 Tm (? make ARCH=arm64 toolchain-check) Tj
+1 0 0 1 54 712 Tm () Tj
+1 0 0 1 54 698 Tm (Compile any assembly source directly:) Tj
+1 0 0 1 54 684 Tm () Tj
+1 0 0 1 54 670 Tm (? make ARCH=arm32 asm SRC=arch/arm/versatilepb/start.S) Tj
+1 0 0 1 54 656 Tm (? make ARCH=arm64 asm SRC=arch/arm64/virt/start.S) Tj
+1 0 0 1 54 642 Tm () Tj
+1 0 0 1 54 628 Tm (4\) USER-TO-KERNEL INTERFACE LIBRARY) Tj
+1 0 0 1 54 614 Tm () Tj
+1 0 0 1 54 600 Tm () Tj
+1 0 0 1 54 586 Tm (A kernel interface library is available for userland code:) Tj
+1 0 0 1 54 572 Tm () Tj
+1 0 0 1 54 558 Tm (? Header: include/user/kernel_api.h) Tj
+1 0 0 1 54 544 Tm (? Implementation: user/lib/kernel_api.c) Tj
+1 0 0 1 54 530 Tm () Tj
+1 0 0 1 54 516 Tm (Exposed APIs:) Tj
+1 0 0 1 54 502 Tm () Tj
+1 0 0 1 54 488 Tm (? kapi_write) Tj
+1 0 0 1 54 474 Tm (? kapi_sleep_ticks) Tj
+1 0 0 1 54 460 Tm (? kapi_ticks) Tj
+1 0 0 1 54 446 Tm (? kapi_fs_write) Tj
+1 0 0 1 54 432 Tm (? kapi_fs_read) Tj
+1 0 0 1 54 418 Tm (? kapi_driver_list) Tj
+1 0 0 1 54 404 Tm () Tj
+1 0 0 1 54 390 Tm (5\) DRIVER WRITING SYSTEM) Tj
+1 0 0 1 54 376 Tm () Tj
+1 0 0 1 54 362 Tm () Tj
+1 0 0 1 54 348 Tm (Driver framework files:) Tj
+1 0 0 1 54 334 Tm () Tj
+1 0 0 1 54 320 Tm (? Interface: include/driver.h) Tj
+1 0 0 1 54 306 Tm (? Registry/runtime: kernel/driver.c) Tj
+1 0 0 1 54 292 Tm () Tj
+1 0 0 1 54 278 Tm (Core concepts:) Tj
+1 0 0 1 54 264 Tm () Tj
+1 0 0 1 54 250 Tm (? Register driver: driver_register\(&my_driver\)) Tj
+1 0 0 1 54 236 Tm (? Probe all drivers at boot: driver_probe_all\(\)) Tj
+1 0 0 1 54 222 Tm (? Enumerate loaded drivers: driver_list\(\)) Tj
+1 0 0 1 54 208 Tm () Tj
+1 0 0 1 54 194 Tm (Minimal kernel driver template:) Tj
+1 0 0 1 54 180 Tm () Tj
+1 0 0 1 54 166 Tm (c) Tj
+1 0 0 1 54 152 Tm (INCLUDE "DRIVER.H") Tj
+1 0 0 1 54 138 Tm () Tj
+1 0 0 1 54 124 Tm () Tj
+1 0 0 1 54 110 Tm (static int my_driver_probe\(void\) {) Tj
+1 0 0 1 54 96 Tm (return 0;) Tj
+1 0 0 1 54 82 Tm (}) Tj
+1 0 0 1 54 68 Tm () Tj
+1 0 0 1 54 54 Tm (static const KernelDriver g_my_driver = {) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2559 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 740 Tm (.name = "my.driver",) Tj
+1 0 0 1 54 726 Tm (.probe = my_driver_probe,) Tj
+1 0 0 1 54 712 Tm (.irq = 0,) Tj
+1 0 0 1 54 698 Tm (};) Tj
+1 0 0 1 54 684 Tm () Tj
+1 0 0 1 54 670 Tm (void register_my_driver\(void\) {) Tj
+1 0 0 1 54 656 Tm (driver_register\(&g_my_driver\);) Tj
+1 0 0 1 54 642 Tm (}) Tj
+1 0 0 1 54 628 Tm () Tj
+1 0 0 1 54 614 Tm () Tj
+1 0 0 1 54 600 Tm (To expose to userland shell, use the drivers command.) Tj
+1 0 0 1 54 586 Tm () Tj
+1 0 0 1 54 572 Tm (QEMU virtio integration:) Tj
+1 0 0 1 54 558 Tm () Tj
+1 0 0 1 54 544 Tm (? On ARCH=arm64 \(virt machine\), LoneOS scans virtio-mmio slots and auto-registers detected) Tj
+1 0 0 1 54 530 Tm (devices.) Tj
+1 0 0 1 54 516 Tm (? Detected classes include: net, blk, console, rng, balloon, scsi, 9p, gpu, input, vsock,) Tj
+1 0 0 1 54 502 Tm (mem.) Tj
+1 0 0 1 54 488 Tm (? Filesystem writes are persisted through virtio block sectors when virtio-blk is available,) Tj
+1 0 0 1 54 474 Tm (so shell write data survives reboot on the same disk image.) Tj
+1 0 0 1 54 460 Tm (? This provides broad QEMU device discovery coverage; protocol-complete implementations for) Tj
+1 0 0 1 54 446 Tm (every QEMU backend are out of current kernel scope.) Tj
+1 0 0 1 54 432 Tm () Tj
+1 0 0 1 54 418 Tm (6\) GENERATE PDF) Tj
+1 0 0 1 54 404 Tm () Tj
+1 0 0 1 54 390 Tm () Tj
+1 0 0 1 54 376 Tm (Generate this instruction document as PDF:) Tj
+1 0 0 1 54 362 Tm () Tj
+1 0 0 1 54 348 Tm (? make pdf) Tj
+1 0 0 1 54 334 Tm () Tj
+1 0 0 1 54 320 Tm (Output file:) Tj
+1 0 0 1 54 306 Tm () Tj
+1 0 0 1 54 292 Tm (? docs/loneos-instructions.pdf) Tj
+1 0 0 1 54 278 Tm () Tj
+1 0 0 1 54 264 Tm (7\) SMP CAPABILITY \(QEMU ARM64\)) Tj
+1 0 0 1 54 250 Tm () Tj
+1 0 0 1 54 236 Tm () Tj
+1 0 0 1 54 222 Tm (? SMP bring-up is enabled on ARCH=arm64 through per-core startup flow in) Tj
+1 0 0 1 54 208 Tm (arch/arm64/virt/start.S and kernel/smp.c.) Tj
+1 0 0 1 54 194 Tm (? Secondary cores are brought online and parked with low-overhead wait loops until scheduled) Tj
+1 0 0 1 54 180 Tm (work is implemented.) Tj
+1 0 0 1 54 166 Tm (? Tune core count with CPUS=<n> \(example: make ARCH=arm64 CPUS=8 run\).) Tj
+1 0 0 1 54 152 Tm () Tj
+1 0 0 1 54 138 Tm (8\) SCHEDULER CAPABILITY) Tj
+1 0 0 1 54 124 Tm () Tj
+1 0 0 1 54 110 Tm () Tj
+1 0 0 1 54 96 Tm (? Queue-based multi-level scheduler is implemented in kernel/scheduler.c.) Tj
+1 0 0 1 54 82 Tm (? Runtime policy includes multiple queues, per-level quanta, priority aging/boosting, and) Tj
+1 0 0 1 54 68 Tm (switch accounting.) Tj
+1 0 0 1 54 54 Tm (? Tick integration:) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 2669 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 740 Tm (- ARM32: timer IRQ tick path) Tj
+1 0 0 1 54 726 Tm (- ARM64: timer polling during syscall flow) Tj
+1 0 0 1 54 712 Tm (? Shell command: sched) Tj
+1 0 0 1 54 698 Tm () Tj
+1 0 0 1 54 684 Tm (9\) 10 MIB SWAP QUEUE-STACK) Tj
+1 0 0 1 54 670 Tm () Tj
+1 0 0 1 54 656 Tm () Tj
+1 0 0 1 54 642 Tm (? Swap queue-stack is implemented in kernel/swap.c and reserved at 10 MiB.) Tj
+1 0 0 1 54 628 Tm (? Scheduler periodically snapshots task stack pages \(4 KiB\) into swap queue slots.) Tj
+1 0 0 1 54 614 Tm (? Queue metadata tracks queued, writes, and drops and is queryable from shell.) Tj
+1 0 0 1 54 600 Tm (? Shell command: swap) Tj
+1 0 0 1 54 586 Tm () Tj
+1 0 0 1 54 572 Tm (10\) EMACS/VI COMPILATION READINESS) Tj
+1 0 0 1 54 558 Tm () Tj
+1 0 0 1 54 544 Tm () Tj
+1 0 0 1 54 530 Tm (? Track progress with: make editor-readiness) Tj
+1 0 0 1 54 516 Tm (? Current status: foundational layers are present, including ELF segment loading, but full) Tj
+1 0 0 1 54 502 Tm (in-OS editor compilation requires additional kernel features \(MMU/process model/exec) Tj
+1 0 0 1 54 488 Tm (handoff/VFS/TTY/signals\).) Tj
+1 0 0 1 54 474 Tm () Tj
+1 0 0 1 54 460 Tm (11\) MINIMAL EXECVE / ELF VALIDATION) Tj
+1 0 0 1 54 446 Tm () Tj
+1 0 0 1 54 432 Tm () Tj
+1 0 0 1 54 418 Tm (? Place an ELF file into the filesystem and run: exec <name> from shell.) Tj
+1 0 0 1 54 404 Tm (? Behavior:) Tj
+1 0 0 1 54 390 Tm (- Missing file -> exec: file not found) Tj
+1 0 0 1 54 376 Tm (- Invalid ELF -> exec: not a valid ELF) Tj
+1 0 0 1 54 362 Tm (- Valid ELF parse + segment load -> exec: ELF loaded, execution path not yet enabled) Tj
+1 0 0 1 54 348 Tm () Tj
+1 0 0 1 54 334 Tm (12\) MULTIPROCESSING + POSIX SUBSET) Tj
+1 0 0 1 54 320 Tm () Tj
+1 0 0 1 54 306 Tm () Tj
+1 0 0 1 54 292 Tm (Implemented process/syscall subset includes:) Tj
+1 0 0 1 54 278 Tm () Tj
+1 0 0 1 54 264 Tm (? fork, waitpid, getpid, getppid, kill, yield) Tj
+1 0 0 1 54 250 Tm (? open, close, read, write \(fd\), lseek, fstat) Tj
+1 0 0 1 54 236 Tm (? chdir, getcwd, unlink, dup, dup2, pipe, sbrk) Tj
+1 0 0 1 54 222 Tm (? stat\(path\), isatty\(fd\), ioctl\(termios\) baseline) Tj
+1 0 0 1 54 208 Tm (? select/poll compatibility stubs) Tj
+1 0 0 1 54 194 Tm (? gettimeofday, clock_gettime, nanosleep, fcntl) Tj
+1 0 0 1 54 180 Tm (? kernel debug + introspection: memory inspect, address analysis, debug log level controls) Tj
+1 0 0 1 54 166 Tm () Tj
+1 0 0 1 54 152 Tm (Shell verification commands:) Tj
+1 0 0 1 54 138 Tm () Tj
+1 0 0 1 54 124 Tm (? pid) Tj
+1 0 0 1 54 110 Tm (? ps) Tj
+1 0 0 1 54 96 Tm (? forkdemo) Tj
+1 0 0 1 54 82 Tm (? cwd) Tj
+1 0 0 1 54 68 Tm (? chdir <path>) Tj
+1 0 0 1 54 54 Tm (? unlink <name>) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 742 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 740 Tm (? tty) Tj
+1 0 0 1 54 726 Tm (? tcget) Tj
+1 0 0 1 54 712 Tm (? tcset) Tj
+1 0 0 1 54 698 Tm (? poll) Tj
+1 0 0 1 54 684 Tm (? select) Tj
+1 0 0 1 54 670 Tm (? stat <name>) Tj
+1 0 0 1 54 656 Tm (? time) Tj
+1 0 0 1 54 642 Tm (? clock) Tj
+1 0 0 1 54 628 Tm (? sleepns <ns>) Tj
+1 0 0 1 54 614 Tm (? fcntl <fd>) Tj
+1 0 0 1 54 600 Tm (? mem <hex> <n>) Tj
+1 0 0 1 54 586 Tm (? addr <hex>) Tj
+1 0 0 1 54 572 Tm (? klog) Tj
+1 0 0 1 54 558 Tm (? dbg <0..3>) Tj
+1 0 0 1 54 544 Tm () Tj
+1 0 0 1 54 530 Tm (13\) BUILT-IN BINARY GAME) Tj
+1 0 0 1 54 516 Tm () Tj
+1 0 0 1 54 502 Tm () Tj
+1 0 0 1 54 488 Tm (? Command: bgame) Tj
+1 0 0 1 54 474 Tm (? Gameplay: guess a 5-bit binary value \(00000..11111\) with high/low hints.) Tj
+ET
+endstream
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000141 00000 n 
+0000000211 00000 n 
+0000000337 00000 n 
+0000002655 00000 n 
+0000002781 00000 n 
+0000004923 00000 n 
+0000005049 00000 n 
+0000007660 00000 n 
+0000007788 00000 n 
+0000010510 00000 n 
+0000010638 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+11432
+%%EOF
